@@ -54,7 +54,7 @@ The data-collection window (**June–November 2022**) coincides with the Maharas
 ## Repository Structure
 
 ```
-Contender-Popularity-Analysis-ML-VADER/
+contender-popularity-analysis/
 ├── Code.ipynb           # End-to-end notebook: scrape → clean → VADER → ML → Popularity Score
 ├── Raw_Tweets.zip       # Source datasets: Eknath_RawTweets.csv & Uddhav_RawTweets.csv (~100k tweets)
 ├── Presentation.pdf     # Slide deck — methodology, visuals and findings
@@ -198,8 +198,8 @@ It is simply the **net positive sentiment** expressed as a percentage of all twe
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/VinayakMokashi/Contender-Popularity-Analysis-ML-VADER.git
-cd Contender-Popularity-Analysis-ML-VADER
+git clone https://github.com/VinayakMokashi/contender-popularity-analysis.git
+cd contender-popularity-analysis
 
 # 2. (Recommended) create a virtual environment
 python -m venv venv
