@@ -56,7 +56,6 @@ The data-collection window (**June–November 2022**) coincides with the Maharas
 ```
 contender-popularity-analysis/
 ├── Code.ipynb           # End-to-end notebook: scrape → clean → VADER → ML → Popularity Score
-├── Raw_Tweets.zip       # Source datasets: Eknath_RawTweets.csv & Uddhav_RawTweets.csv (~100k tweets)
 ├── Presentation.pdf     # Slide deck — methodology, visuals and findings
 ├── requirements.txt     # Python dependencies
 ├── assets/              # Figures rendered from the notebook (used in this README)
@@ -99,7 +98,9 @@ Tweets were collected with **snscrape** between **30 June 2022 and 15 November 2
 | `Date` | Timestamp of the tweet |
 | `Tweet` | Raw tweet text |
 
-> **⚠️ The collection cells no longer run.** `snscrape` relied on undocumented Twitter endpoints that were shut down after X/Twitter's 2023 API changes, so the scraping stage cannot be reproduced today. The **already-collected datasets are bundled in [`Raw_Tweets.zip`](Raw_Tweets.zip)**, and every downstream cell runs against those files — so the analysis remains fully reproducible from the cleaning stage onward.
+> **⚠️ The collection cells no longer run.** `snscrape` relied on undocumented Twitter endpoints that were shut down after X/Twitter's 2023 API changes, so the scraping stage cannot be reproduced today.
+
+> **The collected tweets are not redistributed.** The two CSVs held tweet text with usernames. X's developer terms generally allow sharing a tweet dataset only as tweet IDs, which others can then rehydrate (re-download) through the X API. The scraper saved likes, retweets, username, date and text but no tweet IDs, so there is no ID list to publish and the corpus cannot be rebuilt from this repository. The aggregate results remain: the counts, accuracies and popularity scores below and in the notebook's saved outputs, and the charts in [`assets/`](assets).
 
 ## Text Preprocessing
 
@@ -208,10 +209,7 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. Unzip the datasets next to the notebook
-unzip Raw_Tweets.zip
-
-# 5. Launch the notebook
+# 4. Launch the notebook
 jupyter notebook Code.ipynb
 ```
 
@@ -225,11 +223,11 @@ nltk.download('wordnet')
 nltk.download('vader_lexicon')
 ```
 
-> **Note:** run the notebook **starting from the data-loading cells** (the ones that read `Eknath_RawTweets.csv` / `Uddhav_RawTweets.csv`). The earlier `snscrape` scraping cells are kept for transparency but will not return data (see [Data Collection](#data-collection--description)).
+> **Note:** the notebook's saved outputs can be read as they are. Re-running it from the data-loading cells needs `Eknath_RawTweets.csv` and `Uddhav_RawTweets.csv`, which are not distributed, and the earlier `snscrape` scraping cells will not return data (see [Data Collection](#data-collection--description)).
 
 ## Limitations
 
-- **Not reproducible from scratch** — live scraping is dead; the analysis depends on the bundled snapshot.
+- **Not reproducible** — live scraping is dead and the collected tweets are not redistributed, so the results can only be checked against the notebook's saved outputs.
 - **English-only** — a large volume of Marathi and Hindi tweets (see the language chart) is excluded, which under-samples a key part of the electorate's conversation.
 - **Residual noise** — some URL/entity tokens (`https`, `co`, `amp`) survive cleaning and appear in the word clouds.
 - **Sentiment ≠ votes** — popularity on Twitter is a proxy for public opinion, shaped by who is active on the platform, and is not a substitute for a formal poll or an actual ballot.
@@ -252,6 +250,6 @@ nltk.download('vader_lexicon')
 
 ## Author & License
 
-**Vinayak Mokashi** — Semester 3 academic project.
+Team project, NMIMS M.Sc. coursework (Semester 3).
 
 Released under the [MIT License](LICENSE).

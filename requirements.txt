@@ -9,7 +9,7 @@ numpy
 # --- Data collection (see note below) ---
 # snscrape scraped tweets without the official API. Following X/Twitter's 2023
 # API changes it no longer returns data, so the collection cells cannot be
-# re-run. The pre-collected datasets are provided in Raw_Tweets.zip.
+# re-run. The collected tweets are not redistributed (see the README).
 snscrape
 pyppeteer
 
